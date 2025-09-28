@@ -62,7 +62,7 @@
     <plugin>
       <groupId>org.codehaus.mojo</groupId>
       <artifactId>jaxb2-maven-plugin</artifactId>
-      <version>2.5.0</version>
+      <version>3.1.0</version>
       <executions>
         <execution>
           <id>xjc</id>
@@ -71,9 +71,9 @@
           </goals>
           <phase>generate-sources</phase>
           <configuration>
-            <schemas>
-              <schema>${project.basedir}/src/main/resources/product.xsd</schema>
-            </schemas>
+            <sources>
+              <source>${project.basedir}/src/main/resources/product.xsd</source>
+            </sources>
             <outputDirectory>${project.build.directory}/generated-sources/jaxb</outputDirectory>
             <clearOutputDir>false</clearOutputDir>
             <packageName>com.example.ecommerce.products</packageName>
@@ -81,6 +81,11 @@
         </execution>
       </executions>
     </plugin>
+        <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+            <version>3.2.0</version>
+        </plugin>
     </plugins>
 </build>
 
